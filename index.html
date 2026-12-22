@@ -228,7 +228,7 @@ const CONFIG = {
     accent: 0xd2353b,        // لون الخطوط
     number: '84',            // الرقم على البابين
     topSpeed: 168,           // أقصى سرعة كم/س
-    accel: 8.2,              // قوة التسارع (م/ث²)
+    accel: 9.5,              // قوة التسارع (م/ث²)
     brake: 14,               // قوة الفرامل
     grip: 1.0,               // تماسك الكاوتش (أعلى = ثبات أكتر)
     gearCount: 6
@@ -863,13 +863,6 @@ function buildCar() {
     hand.position.set(sx * 0.14, 0.0, 0.02);
     wheelRim.add(hand);
   }
-  // ذراعين
-  for (const sx of [-1, 1]) {
-    const arm = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.09, 0.34), new THREE.MeshStandardMaterial({ color: 0x2c3138, roughness: 0.9 }));
-    arm.position.set(sx * 0.22, -0.1, -0.16);
-    arm.rotation.y = sx * 0.12;
-    wheelRim.add(arm);
-  }
 
   // قوايم الإزاز
   const pillarMat = new THREE.MeshStandardMaterial({ color: 0x16191d, roughness: 0.85 });
@@ -1166,8 +1159,8 @@ function physicsStep(dt) {
     else cs.vLong = Math.max(-9, cs.vLong - 4.5 * dt);
   }
   // مقاومة الهوا والدحرجة
-  cs.vLong -= cs.vLong * (cs.offRoad ? 1.6 : 0.32) * dt;
-  cs.vLong -= cs.vLong * Math.abs(cs.vLong) * 0.00042 * dt;
+  cs.vLong -= cs.vLong * (cs.offRoad ? 1.5 : 0.055) * dt;
+  cs.vLong -= cs.vLong * Math.abs(cs.vLong) * 0.00019 * dt;
   if (input.hand) cs.vLong -= cs.vLong * 1.35 * dt;
   cs.vLong = clamp(cs.vLong, -10, maxSpeed);
 
