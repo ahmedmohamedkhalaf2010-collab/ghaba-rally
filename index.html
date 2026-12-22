@@ -1109,7 +1109,7 @@ function finishRun() {
   const total = run.time + run.penalty;
   const prev = run.best;
   run.newBest = !prev || total < prev.time;
-  if (run.newBest) { run.best = { time: total, splits: run.splits.slice(), at: Date.now() }; saveBest(run.best); }
+  if (run.newBest) { run.best = { time: total, splits: run.splits.slice(), topSpeed: carState.topSpeed, penalty: run.penalty, at: Date.now() }; saveBest(run.best); }
   $('finishTime').textContent = fmt(total);
   const sp = $('finishSplits'); sp.innerHTML = '';
   run.splits.forEach((t, i) => {
@@ -1119,7 +1119,7 @@ function finishRun() {
     sp.appendChild(d);
   });
   $('finishMeta').innerHTML =
-    `${CFG.texts.topSpeed}: <b style="color:#fff">${Math.round(carState.topSpeed * 3.6)} ${CFG.texts.speedUnit}</b><br>` +
+    `${CFG.texts.topSpeed}: <b style="color:#fff">${carState.topSpeed > 0.5 ? Math.round(carState.topSpeed * 3.6) : '—'} ${CFG.texts.speedUnit}</b><br>` +
     `${CFG.texts.penalties}: <b style="color:#fff">${run.penalty.toFixed(0)} ث</b><br>` +
     `${CFG.texts.bestLabel}: <b style="color:#fff">${run.best ? fmt(run.best.time) : CFG.texts.noBest}</b>`;
   $('newBest').style.display = run.newBest ? 'block' : 'none';
@@ -1131,7 +1131,8 @@ function updateBestLine() {
   const el = $('bestLine');
   if (!el) return;
   const b = run.best || loadBest();
-  el.innerHTML = b ? `${CFG.texts.bestLabel}: <b>${fmt(b.time)}</b>` : CFG.texts.noBest;
+  const spd = (b && b.topSpeed > 0.5) ? ` · ${CFG.texts.topSpeed} <b>${Math.round(b.topSpeed * 3.6)} ${CFG.texts.speedUnit}</b>` : '';
+  el.innerHTML = b ? `${CFG.texts.bestLabel}: <b>${fmt(b.time)}</b>${spd}` : CFG.texts.noBest;
 }
 
 // ------------------------------------------------------------------ physics
