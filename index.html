@@ -201,7 +201,7 @@ const CONFIG = {
     speedUnit: 'كم/س',
     topSpeed: 'أقصى سرعة',
     penalties: 'غرامات',
-    splits: 'سبليت',
+    splits: 'السبليتات',
     distance: 'المسافة',
     loading: 'جاري التحميل…',
     noWebGL: 'المتصفح ده مش بيدعم WebGL، جرّب Chrome أو Safari جديد.'
@@ -986,22 +986,30 @@ function updateGlass(dt, showRain) {
   }
 
   // ذراع المساحة: دراع رفيع + شفرة عريضة
-  const len = h * 0.36;
+  const len = h * 0.33;
   const sx = Math.sin(blade), cy = Math.cos(blade);
   gctx.lineCap = 'round';
   gctx.strokeStyle = 'rgba(10,12,15,.92)';
   gctx.lineWidth = Math.max(2, w * 0.0032);
-  const r0 = len * 0.48, r1 = len * 0.96, mid = (r0 + r1) / 2, half = (r1 - r0) * 0.62;
+  const mid = len * 0.9, half = len * 0.34;
   gctx.beginPath();
   gctx.moveTo(pivotX, pivotY);
   gctx.lineTo(pivotX + sx * mid, pivotY - cy * mid);
   gctx.stroke();
   const bx = pivotX + sx * mid, by = pivotY - cy * mid;
-  gctx.lineWidth = Math.max(7, w * 0.011);
+  const bax = -cy, bay = -sx;
+  gctx.lineWidth = Math.max(8, w * 0.0125);
   gctx.beginPath();
-  gctx.moveTo(bx - cy * half, by - sx * half);
-  gctx.lineTo(bx + cy * half, by + sx * half);
+  gctx.moveTo(bx + bax * half, by + bay * half);
+  gctx.lineTo(bx - bax * half, by - bay * half);
   gctx.stroke();
+  gctx.strokeStyle = 'rgba(150,165,180,.5)';
+  gctx.lineWidth = Math.max(1.5, w * 0.002);
+  gctx.beginPath();
+  gctx.moveTo(bx + bax * half, by + bay * half);
+  gctx.lineTo(bx - bax * half, by - bay * half);
+  gctx.stroke();
+  gctx.strokeStyle = 'rgba(10,12,15,.92)';
   gctx.restore();
 }
 
@@ -1112,7 +1120,7 @@ function finishRun() {
   });
   $('finishMeta').innerHTML =
     `${CFG.texts.topSpeed}: <b style="color:#fff">${Math.round(carState.topSpeed * 3.6)} ${CFG.texts.speedUnit}</b><br>` +
-    `${CFG.texts.penalties}: <b style="color:#fff">${run.penalty.toFixed(0)} ث</b><br>` +
+    `${CFG.texts.penalties}: <b style="color:#fff">${run.penalty.toFixed(0)}s</b><br>` +
     `${CFG.texts.bestLabel}: <b style="color:#fff">${run.best ? fmt(run.best.time) : CFG.texts.noBest}</b>`;
   $('newBest').style.display = run.newBest ? 'block' : 'none';
   $('finishCard').classList.remove('hide');
