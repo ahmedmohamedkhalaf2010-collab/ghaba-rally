@@ -201,7 +201,7 @@ const CONFIG = {
     speedUnit: 'كم/س',
     topSpeed: 'أقصى سرعة',
     penalties: 'غرامات',
-    splits: 'السبليتات',
+    splits: 'سبليت',
     distance: 'المسافة',
     loading: 'جاري التحميل…',
     noWebGL: 'المتصفح ده مش بيدعم WebGL، جرّب Chrome أو Safari جديد.'
@@ -1112,7 +1112,7 @@ function finishRun() {
   });
   $('finishMeta').innerHTML =
     `${CFG.texts.topSpeed}: <b style="color:#fff">${Math.round(carState.topSpeed * 3.6)} ${CFG.texts.speedUnit}</b><br>` +
-    `${CFG.texts.penalties}: <b style="color:#fff">${run.penalty.toFixed(0)}s</b><br>` +
+    `${CFG.texts.penalties}: <b style="color:#fff">${run.penalty.toFixed(0)} ث</b><br>` +
     `${CFG.texts.bestLabel}: <b style="color:#fff">${run.best ? fmt(run.best.time) : CFG.texts.noBest}</b>`;
   $('newBest').style.display = run.newBest ? 'block' : 'none';
   $('finishCard').classList.remove('hide');
